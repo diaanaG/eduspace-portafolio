@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduSpace — Demo Funcional</title>
+    <style>
+        :root {
+            --primario: #163A52;
+            --primario-hover: #0f293a;
+            --fondo-ext: #e2e8f0;
+            --superficie: #ffffff;
+            --fondo-suave: #f8fafc;
+            --texto: #111827;
+            --texto-sec: #6b7280;
+            --borde: #d1d5db;
+            --exito: #15803d;
+            --exito-bg: #dcfce7;
+            --error: #991b1b;
+            --error-bg: #fee2e2;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: var(--fondo-ext);
+            color: var(--texto);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 410px;
+            background: var(--superficie);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            position: relative;
+        }
+
+        /* Topbar */
+        .topbar {
+            padding: 14px 18px 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--texto);
+        }
+
+        .btn-volver {
+            background: none;
+            border: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--texto);
+            cursor: pointer;
+            padding: 4px 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Contenido */
+        .contenido {
+            flex: 1;
+            padding: 8px 18px 90px;
+            overflow-y: auto;
+        }
+
+        .vista {
+            display: none;
+        }
+
+        .vista.activa {
+            display: block;
+        }
+
+        .header-saludo {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin: 0 0 2px;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            margin: 0 0 14px;
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: 1rem;
+            margin: 18px 0 10px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h3 span {
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: var(--texto-sec);
+        }
+
+        .subtitulo {
+            font-size: 0.84rem;
+            color: var(--texto-sec);
+            margin: 0;
+        }
+
+        .iconos-top {
+            display: flex;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid var(--borde);
+            background: var(--fondo-suave);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        /* Inicio */
+        .hero-box {
+            background: var(--fondo-suave);
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 16px;
+        }
+
+        .hero-box strong {
+            display: block;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        .search-trigger {
+            width: 100%;
+            background: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            padding: 11px 12px;
+            text-align: left;
+            color: var(--texto-sec);
+            font-size: 0.86rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-box small {
+            display: block;
+            margin-top: 8px;
+            font-size: 0.78rem;
+            color: var(--texto-sec);
+        }
+
+        .materia-item {
+            width: 100%;
+            background: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .materia-item:hover,
+        .recurso-card:hover {
+            border-color: var(--primario);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .card-mini {
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            padding: 12px;
+            cursor: pointer;
+            background: var(--superficie);
+        }
+
+        .card-mini strong {
+            display: block;
+            font-size: 0.92rem;
+            margin-bottom: 4px;
+        }
+
+        .card-mini .meta {
+            font-size: 0.78rem;
+            color: var(--texto-sec);
+            margin-bottom: 8px;
+        }
+
+        .estrellas {
+            font-size: 0.82rem;
+            color: #111827;
+            letter-spacing: 1px;
+        }
+
+        .rating-txt {
+            font-size: 0.76rem;
+            color: var(--texto-sec);
+            margin-top: 3px;
+        }
+
+        /* Buscador y autocompletado */
+        select,
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            background: var(--superficie);
+        }
+
+        .buscador-wrap {
+            position: relative;
+        }
+
+        .sugerencias-box {
+            background: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            margin-top: -6px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            display: none;
+        }
+
+        .sugerencia-item {
+            padding: 10px 12px;
+            font-size: 0.86rem;
+            border-bottom: 1px solid #f3f4f6;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sugerencia-item:last-child {
+            border-bottom: none;
+        }
+
+        .sugerencia-item:hover {
+            background: var(--fondo-suave);
+        }
+
+        .chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .chip {
+            padding: 7px 13px;
+            border-radius: 8px;
+            border: 1px solid var(--borde);
+            background: var(--superficie);
+            font-size: 0.83rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .chip.activo {
+            background: var(--primario);
+            color: #fff;
+            border-color: var(--primario);
+        }
+
+        .check-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .check-row input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primario);
+        }
+
+        .sort-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .sort-btn {
+            padding: 9px;
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            background: var(--superficie);
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .sort-btn.activo {
+            border-color: var(--primario);
+            background: #f0f7ff;
+            color: var(--primario);
+        }
+
+        /* Loading Spinner (Pantalla 08) */
+        .loading-box {
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+            padding: 28px 16px;
+            text-align: center;
+            margin-bottom: 14px;
+            display: none;
+        }
+
+        .spinner {
+            width: 28px;
+            height: 28px;
+            border: 3px solid #cbd5e1;
+            border-top-color: var(--primario);
+            border-radius: 50%;
+            animation: girar 0.7s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes girar {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .recurso-card {
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            padding: 13px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .recurso-card strong {
+            display: block;
+            font-size: 0.94rem;
+            margin-bottom: 3px;
+        }
+
+        .tag-materia {
+            display: inline-block;
+            font-size: 0.72rem;
+            background: #f1f5f9;
+            color: #334155;
+            padding: 2px 7px;
+            border-radius: 5px;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        /* Detalle y PDF */
+        .detalle-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .badge-tipo {
+            border: 1px solid var(--borde);
+            border-radius: 6px;
+            padding: 3px 8px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .detalle-meta {
+            font-size: 0.82rem;
+            color: var(--texto-sec);
+            margin: 6px 0 14px;
+            line-height: 1.5;
+        }
+
+        .pdf-box {
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+            padding: 12px;
+            background: var(--fondo-suave);
+            margin-bottom: 14px;
+        }
+
+        .pdf-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--texto-sec);
+            margin-bottom: 8px;
+        }
+
+        .pdf-hoja {
+            background: var(--superficie);
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 14px;
+            min-height: 205px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .formula-box {
+            background: #f3f4f6;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.88rem;
+            margin: 10px 0;
+        }
+
+        .pdf-controles {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px solid #f3f4f6;
+            font-size: 0.8rem;
+        }
+
+        .pdf-controles button {
+            background: var(--fondo-suave);
+            border: 1px solid var(--borde);
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .pdf-controles button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* Botones y Banner Verde (Pantalla 04 y 11) */
+        .btn-primario {
+            width: 100%;
+            background: var(--primario);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 13px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        .btn-primario:hover {
+            background: var(--primario-hover);
+        }
+
+        .btn-secundario {
+            width: 100%;
+            background: var(--superficie);
+            color: var(--texto);
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        .banner-verde {
+            background: var(--exito);
+            color: #fff;
+            padding: 11px 14px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            text-align: center;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .toast-error {
+            background: var(--error-bg);
+            color: var(--error);
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.83rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: none;
+        }
+
+        /* Mis Recursos Tabs (Pantalla 05) */
+        .tabs-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .tab-3-btn {
+            background: var(--superficie);
+            border: none;
+            padding: 9px 4px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-right: 1px solid var(--borde);
+        }
+
+        .tab-3-btn:last-child {
+            border-right: none;
+        }
+
+        .tab-3-btn.activo {
+            background: var(--primario);
+            color: #fff;
+        }
+
+        .card-guardado {
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .acciones-mini {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .btn-mini {
+            padding: 7px;
+            border: 1px solid var(--borde);
+            border-radius: 7px;
+            background: var(--fondo-suave);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Valoración y Comentarios (Pantallas 06, 10, 11) */
+        .estrellas-select {
+            display: flex;
+            justify-content: space-between;
+            gap: 6px;
+            margin: 10px 0;
+        }
+
+        .estrella-btn {
+            flex: 1;
+            font-size: 1.3rem;
+            background: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            padding: 6px 0;
+            cursor: pointer;
+            color: #9ca3af;
+        }
+
+        .estrella-btn.activa {
+            color: var(--primario);
+            border-color: var(--primario);
+            background: #f0f7ff;
+        }
+
+        .comentario-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 11px;
+            margin-bottom: 10px;
+            font-size: 0.84rem;
+        }
+
+        /* Subir material (Pantallas finales) */
+        label.campo-lbl {
+            display: block;
+            font-size: 0.84rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .file-drop {
+            border: 1px dashed var(--borde);
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+            margin-bottom: 14px;
+            background: var(--fondo-suave);
+            font-size: 0.84rem;
+        }
+
+        .check-circulo {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            border: 2px solid var(--exito);
+            color: var(--exito);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin: 16px auto 12px;
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 410px;
+            background: var(--superficie);
+            border-top: 1px solid var(--borde);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 8px 0 12px;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            font-size: 0.72rem;
+            color: var(--texto-sec);
+            cursor: pointer;
+        }
+
+        .nav-btn.activo {
+            color: var(--primario);
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-shell">
+        <div class="topbar">
+            <span id="topbar-izq" class="brand">EduSpace</span>
+            <span id="topbar-der" class="subtitulo">Demo funcional</span>
+        </div>
+
+        <main class="contenido">
+            <div id="toast-error" class="toast-error" role="alert"></div>
+
+            <!-- 01 · INICIO -->
+            <section id="vista-inicio" class="vista activa">
+                <div class="header-saludo">
+                    <div>
+                        <h1>Hola, Andrea</h1>
+                        <p class="subtitulo">¿Qué aprendemos hoy?</p>
+                    </div>
+                    <div class="iconos-top">
+                        <button type="button" class="icon-btn" aria-label="Notificaciones"
+                            onclick="irTab('recursos')">🔔</button>
+                        <button type="button" class="icon-btn" aria-label="Perfil" onclick="irTab('perfil')">👤</button>
+                    </div>
+                </div>
+
+                <div class="hero-box">
+                    <strong>Estudia a tu ritmo</strong>
+                    <button type="button" class="search-trigger" onclick="abrirBuscadorGeneral()">
+                        🔍 ¿Qué tema necesitas explicar paso a paso?
+                    </button>
+                    <small>Encuentra apuntes y explicaciones claras.</small>
+                </div>
+
+                <h3>Materias del semestre <span>3 materias</span></h3>
+                <button type="button" class="materia-item" onclick="filtrarPorMateria('Análisis Matemático I')">
+                    <span>📖 Análisis Matemático I</span> <span>›</span>
+                </button>
+                <button type="button" class="materia-item" onclick="filtrarPorMateria('Álgebra Lineal')">
+                    <span>📖 Álgebra Lineal</span> <span>›</span>
+                </button>
+                <button type="button" class="materia-item" onclick="filtrarPorMateria('Física I')">
+                    <span>📖 Física I</span> <span>›</span>
+                </button>
+
+                <h3>Recursos recomendados</h3>
+                <div class="grid-2">
+                    <div class="card-mini" onclick="abrirDetalle(1)">
+                        <strong>Derivadas</strong>
+                        <div class="meta">Análisis I · Unidad 1</div>
+                        <div class="estrellas">★★★★☆</div>
+                        <div class="rating-txt">4,8 · 24 valoraciones</div>
+                    </div>
+                    <div class="card-mini" onclick="abrirDetalle(4)">
+                        <strong>Matrices</strong>
+                        <div class="meta">Álgebra · Unidad 2</div>
+                        <div class="estrellas">★★★★☆</div>
+                        <div class="rating-txt">4,6 · 18 valoraciones</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 02, 07, 08, 09 · BUSCAR -->
+            <section id="vista-buscar" class="vista">
+                <h2>Busca una explicación</h2>
+
+                <select id="select-materia" aria-label="Seleccionar materia" onchange="alCambiarMateria()">
+                    <option value="Todas" selected>Todas las materias</option>
+                    <option value="Análisis Matemático I">Análisis Matemático I</option>
+                    <option value="Álgebra Lineal">Álgebra Lineal</option>
+                    <option value="Física I">Física I</option>
+                </select>
+
+                <div class="buscador-wrap">
+                    <input type="text" id="input-busqueda" placeholder="🔍 ¿Qué tema necesitas explicar paso a paso?"
+                        oninput="alEscribirBusqueda()" onfocus="alEscribirBusqueda()" />
+                    <div id="sugerencias-box" class="sugerencias-box"></div>
+                </div>
+
+                <div id="contenedor-chips" class="chips"></div>
+
+                <label class="check-row">
+                    <input type="checkbox" id="check-paso" checked onchange="renderizarResultados()" />
+                    Solo paso a paso
+                </label>
+
+                <div class="sort-row">
+                    <button type="button" id="sort-valorados" class="sort-btn activo"
+                        onclick="cambiarOrdenConCarga('valorados')">Mejor valorados</button>
+                    <button type="button" id="sort-recientes" class="sort-btn"
+                        onclick="cambiarOrdenConCarga('recientes')">Más recientes</button>
+                </div>
+
+                <div id="loading-busqueda" class="loading-box">
+                    <div class="spinner"></div>
+                    <p id="loading-texto" class="subtitulo" style="font-weight: 600;">Cargando... Aplicando filtro</p>
+                </div>
+
+                <p id="contador-resultados" class="subtitulo"
+                    style="font-weight: 700; color: #111827; margin-bottom: 10px;"></p>
+                <div id="lista-resultados"></div>
+            </section>
+
+            <!-- 03 y 04 · DETALLE DEL RECURSO -->
+            <section id="vista-detalle" class="vista">
+                <div class="detalle-header">
+                    <h2 id="det-titulo" style="margin-bottom: 4px;">Detalle del recurso</h2>
+                    <span class="badge-tipo">APUNTES</span>
+                </div>
+                <div id="det-meta" class="detalle-meta"></div>
+
+                <div class="pdf-box">
+                    <div class="pdf-top">
+                        <span>VISTA PREVIA</span>
+                        <span id="pdf-info-paginas">PDF · 4 páginas</span>
+                    </div>
+                    <div class="pdf-hoja">
+                        <div id="pdf-contenido-pagina"></div>
+                        <div class="pdf-controles">
+                            <button type="button" id="btn-pag-ant" onclick="cambiarPagina(-1)">‹ Anterior</button>
+                            <span id="pdf-num-pagina">1 / 4</span>
+                            <button type="button" id="btn-pag-sig" onclick="cambiarPagina(1)">Siguiente ›</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" id="btn-guardar" class="btn-primario" onclick="toggleGuardarRecurso()">Guardar en
+                    mis recursos</button>
+                <button type="button" id="btn-ir-mis-recursos" class="btn-secundario" style="display: none;"
+                    onclick="irTab('recursos')">Ver en Mis Recursos</button>
+                <button type="button" class="btn-secundario" onclick="abrirComentarios()">Ver comentarios y
+                    valorar</button>
+                <div id="banner-guardado" class="banner-verde">✓ Recurso guardado con éxito en tus recursos</div>
+            </section>
+
+            <!-- 06, 10, 11 · VALORACIÓN Y COMUNIDAD -->
+            <section id="vista-comentarios" class="vista">
+                <h2>Valoración y comunidad</h2>
+                <p id="com-subtitulo" class="subtitulo" style="margin-bottom: 12px;"></p>
+
+                <div class="hero-box">
+                    <strong style="text-align: center;">Califica esta explicación</strong>
+                    <div class="estrellas-select" role="group" aria-label="Calificación de 1 a 5 estrellas">
+                        <button type="button" class="estrella-btn" onclick="seleccionarEstrella(1)">★</button>
+                        <button type="button" class="estrella-btn" onclick="seleccionarEstrella(2)">★</button>
+                        <button type="button" class="estrella-btn" onclick="seleccionarEstrella(3)">★</button>
+                        <button type="button" class="estrella-btn" onclick="seleccionarEstrella(4)">★</button>
+                        <button type="button" class="estrella-btn" onclick="seleccionarEstrella(5)">★</button>
+                    </div>
+                    <button type="button" id="btn-enviar-voto" class="btn-primario" style="margin-bottom: 6px;"
+                        onclick="enviarValoracion()">Enviar valoración</button>
+                    <small id="msg-voto" style="text-align: center;">Toca una estrella para valorar</small>
+                </div>
+
+                <h3>Comentarios <span id="com-total">0 comentarios</span></h3>
+                <div id="lista-comentarios"></div>
+
+                <div style="margin-top: 14px;">
+                    <textarea id="texto-comentario" rows="2" placeholder="Escribe un comentario..."></textarea>
+                    <button type="button" class="btn-primario" onclick="publicarComentario()">Publicar</button>
+                    <div id="banner-comentario" class="banner-verde">✓ Comentario publicado correctamente</div>
+                </div>
+            </section>
+
+            <!-- 05 · MIS RECURSOS -->
+            <section id="vista-recursos" class="vista">
+                <h2>Mis Recursos</h2>
+                <div class="tabs-3">
+                    <button type="button" id="tab-rec-todos" class="tab-3-btn"
+                        onclick="cambiarTabRecursos('todos')">Todos</button>
+                    <button type="button" id="tab-rec-guardados" class="tab-3-btn activo"
+                        onclick="cambiarTabRecursos('guardados')">Guardados</button>
+                    <button type="button" id="tab-rec-subidos" class="tab-3-btn"
+                        onclick="cambiarTabRecursos('subidos')">Mis aportes</button>
+                </div>
+
+                <button type="button" class="btn-primario" onclick="abrirSubirMaterial()">+ Subir material</button>
+                <div id="lista-guardados"></div>
+            </section>
+
+            <!-- SUBIR MATERIAL -->
+            <section id="vista-subir" class="vista">
+                <h2>Subir material</h2>
+                <form onsubmit="procesarSubida(event)">
+                    <label class="campo-lbl" for="subir-materia">Materia</label>
+                    <select id="subir-materia" required>
+                        <option value="Análisis Matemático I">Análisis Matemático I</option>
+                        <option value="Álgebra Lineal">Álgebra Lineal</option>
+                        <option value="Física I">Física I</option>
+                    </select>
+
+                    <label class="campo-lbl" for="subir-titulo">Título</label>
+                    <input type="text" id="subir-titulo" required placeholder="Ej. Derivadas por definición" />
+
+                    <label class="campo-lbl" for="subir-tipo">Tipo de material</label>
+                    <select id="subir-tipo">
+                        <option value="Apuntes">Apuntes</option>
+                        <option value="Ejercicios resueltos">Ejercicios resueltos</option>
+                        <option value="Resumen">Resumen</option>
+                    </select>
+
+                    <label class="campo-lbl" for="subir-desc">Descripción (opcional)</label>
+                    <input type="text" id="subir-desc" placeholder="Explicación paso a paso" />
+
+                    <label class="campo-lbl" for="subir-archivo">Archivo (PDF, máx. 50 MB)</label>
+                    <div class="file-drop">
+                        <input type="file" id="subir-archivo" accept=".pdf" required />
+                    </div>
+
+                    <button type="submit" class="btn-primario">Publicar material</button>
+                </form>
+            </section>
+
+            <!-- CONFIRMACIÓN DE SUBIDA -->
+            <section id="vista-subir-ok" class="vista" style="text-align: center;">
+                <div class="check-circulo">✓</div>
+                <h2>¡Material publicado correctamente!</h2>
+                <p class="subtitulo" style="margin-bottom: 12px;">Así se verá en la comunidad</p>
+                <div id="preview-subido" class="hero-box" style="text-align: left;"></div>
+                <button type="button" class="btn-primario" onclick="irTab('recursos')">Ver mis materiales
+                    publicados</button>
+                <button type="button" class="btn-secundario" onclick="abrirBuscadorGeneral()">Ver en el buscador
+                    general</button>
+            </section>
+
+            <!-- PERFIL -->
+            <section id="vista-perfil" class="vista">
+                <h2>Perfil de Estudiante</h2>
+                <div class="hero-box">
+                    <strong>Andrea</strong>
+                    <p class="subtitulo">Estudiante de Ingeniería · Semestre en curso</p>
+                    <p class="subtitulo" style="margin-top: 8px;">Materias inscritas: Análisis Matemático I, Álgebra
+                        Lineal, Física I.</p>
+                </div>
+            </section>
+        </main>
+
+        <nav class="bottom-nav" aria-label="Navegación principal">
+            <button type="button" id="nav-inicio" class="nav-btn activo"
+                onclick="irTab('inicio')"><span>🏠</span><span>Inicio</span></button>
+            <button type="button" id="nav-buscar" class="nav-btn"
+                onclick="irTab('buscar')"><span>🔍</span><span>Buscar</span></button>
+            <button type="button" id="nav-recursos" class="nav-btn" onclick="irTab('recursos')"><span>🔖</span><span>Mis
+                    Recursos</span></button>
+            <button type="button" id="nav-perfil" class="nav-btn"
+                onclick="irTab('perfil')"><span>👤</span><span>Perfil</span></button>
+        </nav>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

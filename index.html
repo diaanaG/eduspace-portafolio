@@ -14,16 +14,18 @@
 <body>
 
     <!-- Índice de navegación -->
-    <header class="navbar">
-        <nav class="nav-container" aria-label="Navegación principal del portafolio">
-            <a href="#portada" class="nav-brand">EduSpace · Portafolio HCI</a>
-            <ul class="nav-links">
-                <li><a href="#investigacion">2. Investigación</a></li>
-                <li><a href="#definicion">3. Definición</a></li>
-                <li><a href="#ideacion">4. Ideación</a></li>
-                <li><a href="#prototipos">5. Prototipos</a></li>
-                <li><a href="#evaluaciones">6. Evaluaciones y Plan Demo</a></li>
-            </ul>
+    <header class="topbar-portafolio">
+        <div class="marca-portafolio">EduSpace · Portafolio HCI</div>
+        <nav aria-label="Secciones del portafolio">
+            <a href="#portada">1. Portada</a>
+            <a href="#investigacion">2. Investigación</a>
+            <a href="#definicion">3. Definición</a>
+            <a href="#ideacion">4. Ideación</a>
+            <a href="#prototipos">5. Prototipos</a>
+            <a href="#evaluaciones">6. Evaluaciones</a>
+            <a href="#demo">7. Demo</a>
+            <a href="#usabilidad">8. Usabilidad</a>
+            <a href="#reflexion">9. Reflexión</a>
         </nav>
     </header>
 
@@ -34,7 +36,7 @@
          ===================================================================== -->
         <section id="portada" class="hero" aria-labelledby="titulo-proyecto">
             <div>
-                <span class="badge">Entrega Parcial · Noviembre 2026 · FIUNI</span>
+                <span class="badge">Entrega Final · Diciembre 2026 · FIUNI</span>
                 <h1 id="titulo-proyecto">EduSpace</h1>
                 <p class="hero-problem">
                     <strong>El problema:</strong> Los estudiantes de ingeniería pierden tiempo valioso de estudio
@@ -590,11 +592,13 @@
                     funcional de EduSpace, identificando fricciones restantes en navegación, búsqueda, guardado,
                     valoración y publicación de apuntes.</p>
                 <p><strong>Perfil y reclutamiento de participantes:</strong> <strong>5 estudiantes
-                        universitarios</strong> de carreras de ingeniería (FIUNI, 18 a 25 años) que cursen materias con
-                    alta carga práctica y que <em>no sean compañeros del curso de HCI ni hayan participado en
-                        evaluaciones previas</em>. Se reclutarán mediante invitación directa en salas de estudio y
-                    biblioteca de la facultad, garantizando anonimato (identificados únicamente como P1 a P5) y
-                    consentimiento informado previo.</p>
+                        universitarios</strong> de las carreras de ingeniería de la FIUNI
+                    (desde los primeros semestres hasta niveles avanzados) que preparan evaluaciones parciales y
+                    finales,
+                    y que <em>no sean compañeros del curso de HCI ni hayan participado en evaluaciones previas</em>.
+                    Se reclutarán mediante invitación directa en salas de estudio y biblioteca de la facultad,
+                    garantizando
+                    anonimato (identificados únicamente como P1 a P5) y consentimiento informado previo.</p>
                 <p><strong>Modalidad y roles:</strong> Sesiones individuales presenciales o por videollamada con
                     pantalla compartida (~20 minutos por sesión) aplicando protocolo de <strong>pensamiento en voz alta
                         (Think-Aloud)</strong>, con un miembro del equipo actuando como <em>Facilitador</em> y otro como
@@ -631,6 +635,152 @@
                     problemas por frecuencia y severidad (1 cosmético, 2 menor, 3 mayor, 4 bloqueante) para corregir
                     todos los problemas de severidad 3 y 4 en la versión final.</li>
             </ul>
+        </section>
+
+        <!-- SECCIÓN 7: DEMO FUNCIONAL -->
+        <section id="demo" class="seccion-portafolio">
+            <h2>7. Demo funcional</h2>
+            <p>
+                La demo funcional de <strong>EduSpace</strong> fue desarrollada como una aplicación web móvil
+                interactiva en HTML, CSS y JavaScript alojada dentro de este mismo repositorio. Permite recorrer de
+                punta a punta los flujos principales diseñados para estudiantes universitarios de las carreras de
+                ingeniería de la FIUNI: búsqueda de explicaciones paso a paso, previsualización y guardado en biblioteca
+                personal, valoración comunitaria y aporte de nuevos apuntes.
+            </p>
+
+            <div class="cta-demo">
+                <a href="demo/index.html" target="_blank" rel="noopener" class="btn-principal">
+                    Probar la demo funcional de EduSpace en vivo
+                </a>
+            </div>
+
+            <h3>Tareas principales implementadas de punta a punta</h3>
+            <ul>
+                <li>
+                    <strong>Tarea 1 — Búsqueda, filtrado y guardado:</strong> Filtro por asignatura con la opción
+                    <em>"Todas las materias"</em> activa por defecto, autocompletado dinámico al escribir temas, chips
+                    temáticos por materia, filtro <em>"Solo paso a paso"</em>, ordenamiento por <em>Mejor valorados</em>
+                    o <em>Más recientes</em> y guardado con confirmación visual.
+                </li>
+                <li>
+                    <strong>Tarea 2 — Consulta en biblioteca personal ("Mis Recursos"):</strong> Acceso directo desde la
+                    barra de navegación inferior a los apuntes guardados y propios, con vista previa paginada del PDF y
+                    opción de gestión.
+                </li>
+                <li>
+                    <strong>Tarea 3 — Valoración y aporte en comunidad:</strong> Calificación de explicaciones de 1 a 5
+                    estrellas y publicación de comentarios con actualización inmediata en la ficha del recurso.
+                </li>
+                <li>
+                    <strong>Tarea 4 — Contribución de material propio:</strong> Formulario guiado para publicar
+                    resúmenes en formato PDF (máx. 50 MB) clasificados por materia y tipo de material, con pantalla de
+                    confirmación e integración directa en <em>Mis Recursos</em> y en el buscador general.
+                </li>
+            </ul>
+
+            <h3>Evidencia visual y recorrido de uso</h3>
+            <figure>
+                <img src="img/demo-captura-principal.png"
+                    alt="Pantallas de la demo funcional de EduSpace mostrando el inicio, el buscador con autocompletado y el detalle del recurso con confirmación de guardado" />
+                <figcaption>Flujo principal en la demo funcional de EduSpace: Inicio, Búsqueda filtrada y Detalle con
+                    vista previa de PDF y guardado.</figcaption>
+            </figure>
+
+            <figure style="text-align: center; margin: 1.5rem auto;">
+                <video controls
+                    style="width: 100%; max-width: 320px; max-height: 580px; border-radius: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14); display: block; margin: 0 auto;"
+                    aria-label="Video recorrido de la demo funcional de EduSpace completando una tarea de búsqueda y guardado">
+                    <source src="img/recorrido-demo.mp4" type="video/mp4" />
+                    Tu navegador no soporta la reproducción de video HTML5.
+                </video>
+                <figcaption style="margin-top: 0.75rem;">Recorrido en video mostrando una tarea
+                    completada desde el inicio hasta la confirmación de guardado del recurso.</figcaption>
+            </figure>
+        </section>
+        <!-- SECCIÓN 8: PRUEBA DE USABILIDAD CON LA DEMO -->
+        <section id="usabilidad" class="seccion-portafolio">
+            <h2>8. Prueba de usabilidad con la demo</h2>
+            <p>
+                Se ejecutó el protocolo definido en la Sección 6.3 con <strong>5 estudiantes universitarios</strong> de
+                las carreras de ingeniería de la FIUNI (desde los primeros semestres hasta niveles avanzados) que
+                preparan evaluaciones parciales y finales, identificados de forma anónima como <strong>P1 a P5</strong>
+                (sin compañeros del curso de HCI ni participantes de pruebas previas). Las sesiones individuales (~20
+                minutos) se realizaron bajo consentimiento informado con protocolo de <strong>pensamiento en voz alta
+                    (Think-Aloud)</strong>, un facilitador y un observador/registrador.
+            </p>
+
+            <h3>Escenarios evaluados</h3>
+            <ol>
+                <li><strong>Escenario 1 (Búsqueda, filtrado y guardado):</strong> <em>“La semana que viene tenés parcial
+                        de Análisis Matemático I y necesitás repasar derivadas con ejercicios bien explicados. Buscá una
+                        explicación detallada que tenga buenas recomendaciones de otros estudiantes, revisá su contenido
+                        y guardala para tenerla a mano cuando estudies.”</em></li>
+                <li><strong>Escenario 2 (Consulta en biblioteca personal):</strong> <em>“Más tarde, en un hueco entre
+                        clases, querés volver a abrir el apunte que guardaste hace un momento para repasarlo. Encontralo
+                        y abrilo.”</em></li>
+                <li><strong>Escenario 3 (Valoración y aporte en comunidad):</strong> <em>“El apunte te ayudó a entender
+                        el tema y querés que otros compañeros lo sepan. Dejale una puntuación y escribí una opinión
+                        breve contando qué te pareció.”</em></li>
+                <li><strong>Escenario 4 (Contribución de material propio):</strong> <em>“Tenés un resumen en PDF sobre
+                        Álgebra Lineal que preparaste para el parcial y querés compartirlo con otros estudiantes de la
+                        facultad. Subilo para que quede disponible en la plataforma y verificá dónde quedó
+                        publicado.”</em></li>
+            </ol>
+
+            <h3>Resultados cuantitativos por tarea y puntaje SUS</h3>
+            <figure>
+                <img src="img/resultados-usabilidad.png"
+                    alt="Tabla de resultados cuantitativos por escenario P1 a P5 con completitud, tiempo promedio, errores, puntaje SEQ y puntaje general SUS de 85,0 sobre 100" />
+                <figcaption>Métricas de desempeño por escenario evaluado (cumpliendo la meta RNF-UX 01 de ≤ 40 s en
+                    búsqueda) y calificación general SUS.</figcaption>
+            </figure>
+
+            <h3>Problemas detectados y nivel de severidad</h3>
+            <figure>
+                <img src="img/problemas-severidad.png"
+                    alt="Tabla de problemas detectados P1 a P5 con cantidad de participantes afectados, nivel de severidad del 1 al 3 y estado de corrección" />
+                <figcaption>Consolidado de hallazgos de usabilidad clasificados por severidad y estado tras las
+                    correcciones en la demo.</figcaption>
+            </figure>
+
+            <h3>Cambios realizados tras la prueba (Antes y Después)</h3>
+            <p>Se resolvieron todos los problemas de severidad mayor y menor.</p>
+
+            <div class="comparativa-antes-despues">
+                <img src="img/usabilidad-antes.png" alt="Problemas de usabilidad antes de los cambios">
+                <img src="img/usabilidad-despues.png" alt="Problemas de usabilidad después de los cambios">
+            </div>
+        </section>
+        <!-- SECCIÓN 9: REFLEXIÓN FINAL -->
+        <section id="reflexion" class="seccion-portafolio">
+            <h2>9. Reflexión final</h2>
+
+            <h3>Aprendizajes clave y qué haríamos distinto</h3>
+            <p>
+                El aprendizaje más valioso de todo el proceso fue comprobar que los problemas de usabilidad más
+                relevantes no radican en la estética visual, sino en la visibilidad del estado del sistema y en la
+                retroalimentación inmediata tras cada acción (como confirmar que un recurso quedó guardado o indicar los
+                requisitos antes de subir un PDF). Si iniciáramos el proyecto nuevamente, validaríamos flujos
+                interactivos simulados desde etapas más tempranas antes de cerrar el diseño en alta fidelidad.
+            </p>
+
+            <h3>Alcance actual, limitaciones y próximos pasos</h3>
+            <p>
+                La demo funcional actual trabaja con datos realistas y persistencia local en el navegador
+                (<code>localStorage</code>) para <em>Mis Recursos</em>, valoraciones y materiales subidos, sin conexión
+                a un servidor institucional ni validación docente automatizada. Como próximos pasos, se proyecta
+                integrar inicio de sesión con cuenta universitaria, un sistema de verificación por ayudantes de cátedra
+                y lectura de apuntes sin conexión.
+            </p>
+
+            <h3>Uso de Inteligencia Artificial y criterio de diseño del equipo</h3>
+            <p>
+                Se utilizaron herramientas de IA generativa como apoyo técnico para acelerar la implementación en HTML,
+                CSS y JavaScript de la demo funcional y estructurar ejemplos académicos realistas en las vistas previas.
+                Todas las decisiones de diseño centradas en el usuario —la jerarquía de <em>Estudia a tu ritmo</em>, el
+                buscador transversal con filtro <em>Solo paso a paso</em>, la arquitectura de información y la
+                priorización de correcciones por severidad— fueron definidas y validadas por criterio del equipo.
+            </p>
         </section>
 
     </main>

@@ -36,15 +36,106 @@ body {
   font-size: 16px;
 }
 
-/* Navegación superior */
-.navbar {
+html, body {
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+/* Barra superior compacta y en una sola línea */
+header.topbar-portafolio {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: var(--color-accion);
-  color: #FFFFFF;
-  padding: 0.75rem 1.5rem;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  background-color: #163A52;
+  color: #ffffff;
+  padding: 0.65rem 1.5rem;
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.marca-portafolio {
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+header.topbar-portafolio nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0;
+  padding-top: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+header.topbar-portafolio nav::-webkit-scrollbar {
+  display: none;
+}
+
+header.topbar-portafolio nav a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.35rem 0.55rem;
+  margin-top: 0;
+  border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+header.topbar-portafolio nav a:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+section[id] {
+  scroll-margin-top: 64px;
+}
+
+/* Navegación en una sola fila con scroll horizontal suave si la pantalla es angosta */
+.nav-secciones {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-secciones::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-secciones a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-secciones a:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+/* Evita que el menú sticky tape el título de cada sección al hacer clic */
+section[id] {
+  scroll-margin-top: 64px;
 }
 
 .nav-container {
@@ -386,4 +477,18 @@ footer {
   max-height: 460px;
   width: auto;
   max-width: 100%;
+}
+
+.comparativa-antes-despues {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.comparativa-antes-despues img {
+  display: block;
+  width: 100%;
+  max-width: 1000px;
+  height: auto;
 }
